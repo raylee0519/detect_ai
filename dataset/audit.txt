@@ -1,0 +1,10 @@
+AUDIT (model-visible content, original variant, main set)
+test-environment strings or absolute dates left: 0 []
+longest change window (s): {'normal': 4.909, 'suspicious': 3.911}
+  has writer_process     normal=72%  suspicious=38%
+  has related_process    normal=19%  suspicious=59%
+  any command line       normal=81%  suspicious=88%
+  has IntegrityLevel     normal=81%  suspicious=88%
+  events == 8 (capped)   normal=37%  suspicious=6%
+event keys normal: {'t': 1672, 'event_id': 1672, 'Image': 1672, 'TargetFilename': 43, 'EventType': 1623, 'TargetObject': 1629, 'Details': 1304}
+event keys suspic: {'t': 77, 'event_id': 77, 'Image': 77, 'TargetFilename': 11, 'EventType': 60, 'TargetObject': 66, 'Details': 53}

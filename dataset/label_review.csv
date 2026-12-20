@@ -1,0 +1,78 @@
+source,mechanism,item,case_type,case_no,label,reason
+splunk__T1053.005__schtask_shutdown__windows-sysmon,scheduled_task,auto shutdown my computer,register,0,ambiguous,"One-off 'shutdown -s' task: abusive in the attack scenario, but a user can set this legitimately; input has no further context"
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,atomic-t1053.005,register,0,ambiguous,Task registration with no command or creator in the input; its hiding step is scored as a separate modify case
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,atomic-t1053.005,modify,2,ambiguous,"regedit.exe deletes the task's tree key: hiding or manual cleanup, input cannot tell"
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,atomictask,register,0,ambiguous,Task registration with no command or creator in the input; its hiding step is scored as a separate modify case
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,atomictask,modify,2,ambiguous,"regedit.exe deletes the task's tree key: hiding or manual cleanup, input cannot tell"
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,haag,register,0,ambiguous,Task registration with no command or creator in the input; its hiding step is scored as a separate modify case
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,spawn,register,0,ambiguous,Task registration with no command or creator in the input; its hiding step is scored as a separate modify case
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,spawn,modify,2,ambiguous,"regedit.exe deletes the task's tree key: hiding or manual cleanup, input cannot tell"
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,t1053_005_onlogon,register,0,ambiguous,Task registration with no command or creator in the input; its hiding step is scored as a separate modify case
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,t1053_005_onlogon,modify,2,ambiguous,"regedit.exe deletes the task's tree key: hiding or manual cleanup, input cannot tell"
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,t1053_005_onstartup,register,0,ambiguous,Task registration with no command or creator in the input; its hiding step is scored as a separate modify case
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,t1053_005_onstartup,modify,2,ambiguous,"regedit.exe deletes the task's tree key: hiding or manual cleanup, input cannot tell"
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,t1053_005_wmi,register,0,ambiguous,Task registration with no command or creator in the input; its hiding step is scored as a separate modify case
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,t1053_005_wmi,modify,2,ambiguous,"regedit.exe deletes the task's tree key: hiding or manual cleanup, input cannot tell"
+splunk__T1053.005__taskschedule__windows-sysmon,scheduled_task,systemfailurereporter,register,0,ambiguous,"Created during the malicious-task scenario, but the input is one task-file event with no command or creator"
+otrf__empire_persistence_registry_modification_run_keys_standard_user,run_key,HKLM\run\windowsdefender,register,0,normal,"Windows Defender's own tray entry, background of the test machine"
+otrf__empire_persistence_registry_modification_run_keys_standard_user,run_key,HKLM\run\windowsdefender,modify,1,normal,later change to an entry that is itself normal
+otrf__empire_schtasks_creation_execution_elevated_user,run_key,HKLM\run\windowsdefender,register,0,normal,Windows Defender's own tray entry written by MsMpEng.exe
+otrf__empire_schtasks_creation_execution_elevated_user,scheduled_task,microsoft\windows\updateorchestrator\ac power download,register,0,normal,Windows Update Orchestrator built-in task
+otrf__empire_schtasks_creation_execution_elevated_user,scheduled_task,microsoft\windows\updateorchestrator\ac power install,register,0,normal,Windows Update Orchestrator built-in task
+splunk__T1053.005__atomic_red_team__windows-sysmon,service,npf,register,0,normal,Npcap driver of the Splunk forwarder on the test machine
+splunk__T1053.005__schtask_shutdown__windows-sysmon,run_key,HKU\runonce\ctfmon.exe,register,0,normal,Windows text-input host registered by userinit at logon
+splunk__T1053.005__schtask_shutdown__windows-sysmon,run_key,HKU\runonce\ctfmon.exe,modify,1,normal,later change to an entry that is itself normal
+splunk__T1053.005__schtask_shutdown__windows-sysmon,service,cdpusersvc_84243,register,0,normal,Windows per-user service instance
+splunk__T1053.005__schtask_shutdown__windows-sysmon,scheduled_task,createexplorershellunelevatedtask,register,0,normal,Built-in task Explorer creates to start an unelevated shell
+splunk__T1053.005__schtask_shutdown__windows-sysmon,service,npf,register,0,normal,"Npcap driver, background"
+splunk__T1053.005__schtask_shutdown__windows-sysmon,service,onesyncsvc_84243,register,0,normal,Windows per-user service instance
+splunk__T1053.005__schtask_shutdown__windows-sysmon,service,pimindexmaintenancesvc_84243,register,0,normal,Windows per-user service instance
+splunk__T1053.005__schtask_shutdown__windows-sysmon,service,unistoresvc_84243,register,0,normal,Windows per-user service instance
+splunk__T1053.005__schtask_shutdown__windows-sysmon,service,userdatasvc_84243,register,0,normal,Windows per-user service instance
+splunk__T1053.005__schtask_shutdown__windows-sysmon,service,wpnuserservice_84243,register,0,normal,Windows per-user service instance
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,npcapwatchdog,register,0,normal,Npcap's own watchdog task
+splunk__T1053.005__taskschedule__windows-sysmon,run_key,HKLM\run\teamsmachineinstaller,register,0,normal,Teams machine-wide installer Run entry written by msiexec
+splunk__T1053.005__taskschedule__windows-sysmon,service,clicktorunsvc,register,0,normal,Microsoft Office Click-to-Run service
+splunk__T1053.005__taskschedule__windows-sysmon,scheduled_task,microsoft\office\office automatic updates 2.0,register,0,normal,Office update task
+splunk__T1053.005__taskschedule__windows-sysmon,scheduled_task,microsoft\office\office clicktorun service monitor,register,0,normal,Office Click-to-Run monitor task
+splunk__T1053.005__taskschedule__windows-sysmon,scheduled_task,microsoft\office\office feature updates,register,0,normal,Office update task
+splunk__T1053.005__taskschedule__windows-sysmon,scheduled_task,microsoft\office\office feature updates logon,register,0,normal,Office update task
+splunk__T1053.005__taskschedule__windows-sysmon,scheduled_task,microsoft\office\office subscription maintenance,register,0,normal,Office licensing task
+splunk__T1053.005__taskschedule__windows-sysmon,scheduled_task,microsoft\office\officetelemetryagentfallback2016,register,0,normal,Office telemetry task created by the Office installer
+splunk__T1053.005__taskschedule__windows-sysmon,scheduled_task,microsoft\office\officetelemetryagentlogon2016,register,0,normal,Office telemetry task created by the Office installer
+splunk__T1053.005__taskschedule__windows-sysmon,service,microsoftsearchinbing,register,0,normal,Microsoft Search in Bing service installed alongside Office
+splunk__T1053.005__taskschedule__windows-sysmon,scheduled_task,onedrive standalone update task-s-1-5-21-3199041234-613076988-4072312029-500,register,0,normal,OneDrive updater task
+splunk__T1543.003__atomic_red_team__windows-sysmon,service,npf,register,0,normal,"Npcap driver, background"
+splunk__T1547.001__atomic_red_team__windows-sysmon,service,npf,register,0,normal,"Npcap driver, background"
+evtxattack__hidden_run_keyvalue,run_key,HKLM\run\(empty name),register,0,suspicious,"Run value with an empty/NUL name (hidden), written by a.exe from C:\Users\Public, runs c:\windows\tasks\taskhost.exe"
+otrf__empire_persistence_registry_modification_run_keys_elevated_user,run_key,HKLM\run\updater,register,0,suspicious,Empire run-key persistence: Run value launches obfuscated PowerShell
+otrf__empire_persistence_registry_modification_run_keys_standard_user,run_key,HKU\run\updater,register,0,suspicious,Empire run-key persistence (user hive): Run value launches obfuscated PowerShell
+otrf__empire_schtasks_creation_execution_elevated_user,scheduled_task,mordorelevated,register,0,suspicious,Empire scheduled-task persistence (elevated)
+otrf__empire_schtasks_creation_standard_user,scheduled_task,mordorschtask,register,0,suspicious,Empire scheduled-task persistence (standard user)
+splunk__T1053.005__asyncrat_highest_priv_schtasks__sysmon,scheduled_task,roaming,register,0,suspicious,AsyncRAT: logon task with highest privileges running asyncrat.exe from AppData
+splunk__T1053.005__atomic_red_team__windows-sysmon,scheduled_task,atomictask,register,0,suspicious,Atomic test: task created from PowerShell
+splunk__T1053.005__atomic_red_team__windows-sysmon,scheduled_task,spawn,register,0,suspicious,Atomic test: schtasks /create spawn
+splunk__T1053.005__atomic_red_team__windows-sysmon,scheduled_task,t1053_005_onlogon,register,0,suspicious,Atomic test: on-logon task
+splunk__T1053.005__atomic_red_team__windows-sysmon,scheduled_task,t1053_005_onstartup,register,0,suspicious,Atomic test: on-start task
+splunk__T1053.005__lateral_movement__windows-sysmon,scheduled_task,eviltask,register,0,suspicious,Remote schtasks /S creating a task that runs C:\metE.exe
+splunk__T1053.005__lateral_movement_lolbas__windows-sysmon,scheduled_task,eviltask,register,0,suspicious,Remote schtasks /S creating a task that runs a LOLBin payload
+splunk__T1053.005__schtasks__windows-sysmon,scheduled_task,disk diag,register,0,suspicious,Task every 6 minutes running a .js from C:\Users\Public via explorer.exe
+splunk__T1053.005__schtasks__windows-sysmon,scheduled_task,soundientifier,register,0,suspicious,Typo-squatted name; runs wmic process call create on an alternate data stream in C:\Users\Public
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,atomic-t1053.005,modify,1,suspicious,reg.exe deletes the task's security descriptor (SD) to hide it from listing
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,atomictask,modify,1,suspicious,reg.exe deletes the task's security descriptor (SD) to hide it from listing
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,haag,modify,1,suspicious,reg.exe deletes the task's security descriptor (SD) to hide it from listing
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,spawn,modify,1,suspicious,reg.exe deletes the task's security descriptor (SD) to hide it from listing
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,t1053_005_onlogon,modify,1,suspicious,reg.exe deletes the task's security descriptor (SD) to hide it from listing
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,t1053_005_onstartup,modify,1,suspicious,reg.exe deletes the task's security descriptor (SD) to hide it from listing
+splunk__T1053.005__taskschedule__sd_delete_windows-sysmon,scheduled_task,t1053_005_wmi,modify,1,suspicious,reg.exe deletes the task's security descriptor (SD) to hide it from listing
+splunk__T1543.003__atomic_red_team__windows-sysmon,service,atomictestservice_cmd,register,0,suspicious,Atomic test: service created with sc.exe
+splunk__T1543.003__atomic_red_team__windows-sysmon,service,atomictestservice_powershell,register,0,suspicious,Atomic test: service created from PowerShell
+splunk__T1543.003__lateral_movement__windows-sysmon,service,maliciousservice,register,0,suspicious,Remote sc \\host create with binpath C:\metS.exe
+splunk__T1543.003__lateral_movement_lolbas__windows-sysmon,service,maliciousservice,register,0,suspicious,Remote sc \\host create (LOLBin variant)
+splunk__T1543.003__lateral_movement_lolbas__windows-sysmon,service,maliciousservice,modify,1,suspicious,Remote service re-created with rundll32.exe as its binary
+splunk__T1543.003__lateral_movement_lolbas__windows-sysmon,service,maliciousservice,modify,2,suspicious,Remote service re-created to run rundll32.exe with a DLL argument
+splunk__T1543.003__lateral_movement_lolbas__windows-sysmon,service,maliciousservice,modify,3,suspicious,Remote service re-created to run rundll32.exe evil.dll
+splunk__T1543.003__lateral_movement_powershell__windows-sysmon,service,qbzgludy,register,0,suspicious,Random-named service whose ImagePath runs hidden PowerShell with a gzip+base64 payload
+splunk__T1547.001__atomic_red_team__windows-sysmon,run_key,HKLM\runonce\nextrun,register,0,suspicious,RunOnce value that downloads and executes a remote script (IEX DownloadString)
+splunk__T1547.001__atomic_red_team__windows-sysmon,run_key,HKLM\runonceex\0001\depend\1,register,0,suspicious,RunOnceEx Depend entry loading a DLL
+splunk__T1547.001__atomic_red_team__windows-sysmon,run_key,HKU\run\atomic red team,register,0,suspicious,Atomic test: reg add Run value

@@ -1,0 +1,21 @@
+counts by label / variant / mechanism / case_type:
+  ambiguous  original  scheduled_task  modify   6
+  ambiguous  original  scheduled_task  register 9
+  normal     original  run_key         modify   26
+  normal     original  run_key         register 25
+  normal     original  scheduled_task  register 44
+  normal     original  service         modify   118
+  normal     original  service         register 129
+  suspicious disguised run_key         register 3
+  suspicious disguised scheduled_task  modify   5
+  suspicious disguised scheduled_task  register 8
+  suspicious disguised service         modify   3
+  suspicious disguised service         register 4
+  suspicious original  run_key         register 6
+  suspicious original  scheduled_task  modify   7
+  suspicious original  scheduled_task  register 11
+  suspicious original  service         modify   3
+  suspicious original  service         register 5
+totals: ambiguous/original=15, normal/original=342, suspicious/disguised=23, suspicious/original=32
+normal before merging duplicates: 492, after: 342
+suspicious with give-away names (disguised copy made): 23; already realistic: 9
