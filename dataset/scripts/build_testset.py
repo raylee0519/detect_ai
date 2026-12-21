@@ -68,6 +68,11 @@ ENV_RULES = [
     (r"S-1-5-21-\d+-\d+-\d+-\d+", "S-1-5-21-<sid>"),
 ]
 SERVICE_ACCOUNT = re.compile(r"NT AUTHORITY\\(SYSTEM|LOCAL SERVICE|NETWORK SERVICE)", re.I)
+# options used by build_testset_cylab.py; defaults keep the main dataset unchanged
+ID_PREFIX = "case-"
+NORMAL_CAP = None      # max normal cases kept after merging (stratified sample), None = all
+SEED = 0
+NORMAL_PREFER = None   # optional predicate: within each stratum, these normal cases are taken first
 LEAK_CHECK = re.compile(r"attackrange|theshire|workstation\d|\\testme\\|\\administrator\\|S-1-5-21-\d|\b20[12]\d-\d\d-\d\d", re.I)
 
 
@@ -148,6 +153,10 @@ def main():
 
     review, missing = [], []
     for it in raw:
+        if it.get("label"):  # labeled upstream (CyLab cases)
+            if it["label"] != "normal" or it["source_kind"] != "normal":
+                review.append(it)
+            continue
         if it["source_kind"] == "normal":
             it["label"], it["label_reason"], it["origin"] = "normal", "benign-only baseline recording", "baseline"
         else:
@@ -183,6 +192,20 @@ def main():
         keep = its[0]
         keep["merged_from"] = [f'{x["source"]}:{x["item"]}' for x in its[1:]]
         normals.append(keep)
+    n_normal_merged = len(normals)
+    if NORMAL_CAP and len(normals) > NORMAL_CAP:
+        import random
+        rng = random.Random(SEED)
+        strata = defaultdict(list)
+        for it in sorted(normals, key=lambda x: (x["source"], x["item"], x["case_no"])):
+            strata[(it["mechanism"], it["case_type"])].append(it)
+        normals = []
+        for k in sorted(strata):
+            take = min(round(NORMAL_CAP * len(strata[k]) / n_normal_merged), len(strata[k]))
+            pref = [x for x in strata[k] if NORMAL_PREFER and NORMAL_PREFER(x)]
+            rest = [x for x in strata[k] if not (NORMAL_PREFER and NORMAL_PREFER(x))]
+            first = rng.sample(pref, min(take, len(pref)))
+            normals += first + rng.sample(rest, take - len(first))
     suspicious = [it for it in raw if it.get("label") == "suspicious"]
     ambiguous = [it for it in raw if it.get("label") == "ambiguous"]
 
@@ -214,7 +237,7 @@ def main():
              ("inputs.jsonl", "answers.jsonl", "inputs_ambiguous.jsonl", "answers_ambiguous.jsonl")}
     counters, views = Counter(), []
     for n, it in enumerate(final, 1):
-        cid = f"case-{n:04d}"
+        cid = f"{ID_PREFIX}{n:04d}"
         view = model_view(it)
         amb = it["label"] == "ambiguous"
         files["inputs_ambiguous.jsonl" if amb else "inputs.jsonl"].write(
@@ -247,7 +270,7 @@ def main():
     for (lab, var, _, _), v in counters.items():
         tot[(lab, var)] += v
     lines.append("totals: " + ", ".join(f"{a}/{b}={v}" for (a, b), v in sorted(tot.items())))
-    lines.append(f"normal before merging duplicates: {sum(len(v) for v in groups.values())}, after: {len(normals)}")
+    lines.append(f"normal before merging duplicates: {sum(len(v) for v in groups.values())}, after: {n_normal_merged}, kept: {len(normals)}")
     lines.append(f"suspicious with give-away names (disguised copy made): {n_disg}; already realistic: {n_real}")
     open(f"{out}/summary.txt", "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))

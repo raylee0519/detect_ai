@@ -1,0 +1,20 @@
+# ---- CyLab cases: rebuilt locally from the CyLab dataset, never committed ----
+testset_cylab/
+apt-persistence/
+*.evtx
+I_Data.zip
+C_Data.zip
+
+# ---- Claude / AI assistant files ----
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# ---- Python / OS ----
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# files moved aside for deletion
+_to_delete/

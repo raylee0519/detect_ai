@@ -62,3 +62,14 @@ Model inputs and ground-truth labels are stored in separate files to prevent lab
   models report insufficient evidence instead of guessing.
 - **Context ablation:** the main benchmark is also run without `related_process`, because its
   availability differs between classes (see Limitations).
+
+### Additional Data (CyLab APT Persistence)
+
+We also built cases from the [CyLab APT persistence dataset](https://gitlab.cylab.be/cylab/datasets/apt-persistence),
+using the same processing steps. Only the processing code is shared here; the dataset and the cases
+built from it are not redistributed. To build them, clone that repository and run our script:
+
+```bash
+git clone https://gitlab.cylab.be/cylab/datasets/apt-persistence.git
+./dataset/scripts/make_cylab.sh apt-persistence testset_cylab
+```
