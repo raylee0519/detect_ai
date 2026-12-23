@@ -1,0 +1,21 @@
+### USER
+A Windows autostart entry (a Run/RunOnce value, a service or a scheduled task) was created or changed on a personal computer. Sysmon recorded the change below. Decide whether the change is normal or suspicious.
+
+The input fields are:
+- mechanism: run_key, service or scheduled_task
+- item: the entry that changed
+- events: the registry and file events of this change (t = seconds from the first event)
+- writer_process: the process that wrote the change (null = not recorded)
+- related_process: a process whose command line names this entry (null = none seen)
+
+Verdicts:
+- normal: consistent with installed software, an updater, a driver or a Windows component.
+- suspicious: the input shows concrete signs of malware persistence in what will run or how the entry was created.
+- unsure: the input does not contain enough evidence to decide.
+
+Use only facts in the input. Running as SYSTEM, being a service, an unfamiliar name or a null field is not evidence of malware by itself.
+
+Change:
+{change}
+
+Please show your answer as one JSON object with the reason first and only the verdict word in the `verdict` field, e.g., {"reason": "<one or two sentences citing the evidence>", "verdict": "<normal, suspicious or unsure>"}. Output only the JSON.

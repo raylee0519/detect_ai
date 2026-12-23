@@ -12,7 +12,8 @@
       "quants": [
         "Q8_0",
         "Q4_K_M"
-      ]
+      ],
+      "prompt": "eval/prompts/foundation-sec.txt"
     },
     {
       "name": "mist-8b",
@@ -25,7 +26,8 @@
       ],
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "prompt": "eval/prompts/mist.txt"
     },
     {
       "name": "edr-ai-3b",
@@ -53,7 +55,8 @@
       ],
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "prompt": "eval/prompts/qwen3.5.txt"
     },
     {
       "name": "qwen3.5-2b",
@@ -65,7 +68,8 @@
       ],
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "prompt": "eval/prompts/qwen3.5.txt"
     },
     {
       "name": "qwen3.5-0.8b",
@@ -77,8 +81,9 @@
       ],
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "prompt": "eval/prompts/qwen3.5.txt"
     }
   ],
-  "_comment_run": "Per-model run settings used by evaluate.py: chat_template_kwargs is passed to llama-server (Qwen3.x/MiST: thinking off, as their cards evaluate in non-thinking mode); edr-ai uses its author's system prompt, input line format and max_tokens."
+  "_comment_run": "Per-model run settings used by evaluate.py. 'prompt' = our task in the style each model's authors use (same criteria and output for all); chat_template_kwargs turns thinking off (Qwen3.5, MiST); edr-ai uses its author's system prompt, input line format and max_tokens."
 }

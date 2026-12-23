@@ -11,8 +11,8 @@ models/
 *.safetensors
 
 # ---- Evaluation outputs: keep metrics.json, not raw logs or CyLab-derived predictions ----
-results/*/server.log
-results/*testset_cylab*/predictions.jsonl
+results/**/server.log
+results/**/*testset_cylab*/predictions.jsonl
 
 # ---- Claude / AI assistant files ----
 .claude/

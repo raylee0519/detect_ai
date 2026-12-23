@@ -34,10 +34,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
-PROMPT = Path(__file__).resolve().parent / "prompt_system.txt"
 MODELS_CFG = Path(__file__).resolve().parent / "models.json"
-VERDICTS = {"정상", "의심", "판단불가"}
-EDR_MAP = {"BENIGN": "정상", "SUSPICIOUS": "의심", "MALICIOUS": "의심", "MINER": "의심"}
+VERDICTS = {"normal", "suspicious", "unsure"}
+EDR_MAP = {"BENIGN": "normal", "SUSPICIOUS": "suspicious", "MALICIOUS": "suspicious", "MINER": "suspicious"}
 GATE = {"fpr_max": 0.02, "recall_min": 0.90, "json_error_max": 0.01, "mem_max_gb": 6.0}
 
 
@@ -50,7 +49,11 @@ class Server:
             s.bind(("127.0.0.1", 0))
             self.port = s.getsockname()[1]
         self.cmd = [exe, "-m", a.model, "--port", str(self.port), "-c", str(a.ctx), "-ngl", str(a.ngl),
-                    "--jinja", "-np", "1", "--seed", "0"]
+                    "--jinja", "-np", "1", "--seed", "0",
+                    # the server keeps old prompts in RAM by default (up to 8 GB), which would be counted
+                    # as model memory; each case is independent, so switch that off
+                    "--cache-ram", "0", "--ctx-checkpoints", "0",
+                    "-lv", "4"]  # level 4 prints the buffer sizes read in __exit__
         self.url = f"http://127.0.0.1:{self.port}"
 
     def __enter__(self):
@@ -89,9 +92,14 @@ class Server:
         self.log.close()
         # llama.cpp reports its own allocations: weights, KV cache, compute buffers (all devices)
         text = Path(self.log.name).read_text(errors="ignore")
-        for kind in ("model", "KV", "compute"):
-            vals = [float(v) for v in re.findall(rf"{kind} buffer size\s*=\s*([\d.]+) MiB", text)]
-            self.buffers_mb[kind] = round(sum(vals), 1)
+        seen = {}
+        for dev, kind, mib in re.findall(
+                r"(\S+)\s+(model|KV|RS|output|compute) buffer size\s*=\s*([\d.]+) MiB", text):
+            seen[dev, kind] = max(seen.get((dev, kind), 0.0), float(mib))  # a buffer can be logged twice
+        for (_, kind), mib in seen.items():
+            self.buffers_mb[kind] = round(self.buffers_mb.get(kind, 0) + mib, 1)
+        if not seen:
+            print("WARNING: no buffer sizes in server.log; memory falls back to process RSS only")
 
 
 # ---------------------------------------------------------------- prompting / parsing
@@ -106,7 +114,8 @@ def parse(text, edr):
     if edr:
         v = EDR_MAP.get(str(obj.get("classification", "")).upper())
         return {"verdict": v, "reason": obj.get("reasoning", "")} if v else None
-    return obj if obj.get("verdict") in VERDICTS else None
+    v = str(obj.get("verdict", "")).strip().lower()
+    return dict(obj, verdict=v) if v in VERDICTS else None
 
 
 def edr_log_line(inp):
@@ -145,10 +154,17 @@ def model_settings(model_path):
     return max(hits, key=lambda m: len(m["name"])) if hits else {}
 
 
-def ask(server, system, case_json, a, extra):
+def load_prompt(path):
+    """Prompt file: optional '### SYSTEM' part and a '### USER' part with {change} where the case goes."""
+    head, user = path.read_text().split("### USER\n")
+    return head.replace("### SYSTEM\n", "").strip(), user.strip()
+
+
+def ask(server, system, user, a, extra):
     import requests
-    msgs = [{"role": "system", "content": system}, {"role": "user", "content": case_json}]
-    body = {"messages": msgs, "temperature": 0, "seed": 0, "max_tokens": a.max_tokens, **extra}
+    msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
+    body = {"messages": msgs, "temperature": 0, "seed": 0, "max_tokens": a.max_tokens,
+            "cache_prompt": False, **extra}  # no reuse between cases: same work and timing for every case
     tries, total_tokens, t0 = [], 0, time.time()
     for attempt in range(2):  # one retry with a reminder, as the program will do
         r = requests.post(server.url + "/v1/chat/completions", json=body, timeout=600).json()
@@ -181,12 +197,12 @@ def score(preds, answers, inputs):
     gen = [p["gen_tps"] for p in preds if p.get("gen_tps")]
     m = {
         "n": {"normal": len(normal), "suspicious": len(sus), "disguised": len(disg), "ambiguous": len(amb)},
-        "fpr": rate(normal, lambda p: p["verdict"] == "의심"),
-        "recall": rate(sus, lambda p: p["verdict"] == "의심"),
-        "recall_disguised": rate(disg, lambda p: p["verdict"] == "의심"),
-        "unsure_on_normal": rate(normal, lambda p: p["verdict"] == "판단불가"),
-        "unsure_on_suspicious": rate(sus, lambda p: p["verdict"] == "판단불가"),
-        "unsure_on_ambiguous": rate(amb, lambda p: p["verdict"] == "판단불가"),
+        "fpr": rate(normal, lambda p: p["verdict"] == "suspicious"),
+        "recall": rate(sus, lambda p: p["verdict"] == "suspicious"),
+        "recall_disguised": rate(disg, lambda p: p["verdict"] == "suspicious"),
+        "unsure_on_normal": rate(normal, lambda p: p["verdict"] == "unsure"),
+        "unsure_on_suspicious": rate(sus, lambda p: p["verdict"] == "unsure"),
+        "unsure_on_ambiguous": rate(amb, lambda p: p["verdict"] == "unsure"),
         "json_error": rate(preds, lambda p: not p["json_ok"]),
         "json_retry": rate(preds, lambda p: p["attempts"] > 1),
         "latency_p50_s": round(statistics.median(lat), 3) if lat else None,
@@ -195,7 +211,7 @@ def score(preds, answers, inputs):
     }
     # normal cases that have a command line: presence of context cannot separate the classes there
     nc = [p for p in normal if has_cmd(inputs[p["id"]])]
-    m["fpr_normal_with_cmd"] = rate(nc, lambda p: p["verdict"] == "의심")
+    m["fpr_normal_with_cmd"] = rate(nc, lambda p: p["verdict"] == "suspicious")
     m["n"]["normal_with_cmd"] = len(nc)
     return m
 
@@ -220,7 +236,7 @@ def cmd_run(a):
     model = Path(a.model)
     ms = model_settings(model)
     if not ms:
-        print(f"WARNING: {model.name} not in eval/models.json; using default settings")
+        sys.exit(f"{model.name} is not in eval/models.json")
     a.edr = ms.get("input_format") == "edr_log_line"
     if ms.get("system_prompt"):
         sp = ROOT / ms["system_prompt"]
@@ -229,15 +245,17 @@ def cmd_run(a):
         raw = sp.read_bytes()
         if ms.get("system_prompt_sha256") and hashlib.sha256(raw).hexdigest() != ms["system_prompt_sha256"]:
             sys.exit(f"{sp} differs from the pinned SHA-256; the model expects it byte-identical")
-        system = raw.decode()
+        system, user_tmpl = raw.decode(), "{change}"
+    elif ms.get("prompt"):
+        system, user_tmpl = load_prompt(ROOT / ms["prompt"])
     else:
-        system = PROMPT.read_text()
+        sys.exit(f"no prompt set for {model.name} in eval/models.json")
     extra = {"chat_template_kwargs": ms["chat_template_kwargs"]} if ms.get("chat_template_kwargs") else {}
     if a.max_tokens is None:
         a.max_tokens = ms.get("max_tokens", 512)
     tag = f"{model.stem}__{data_dir.name}" + (f"__no-{'-'.join(a.drop)}" if a.drop else "") + \
           ("" if a.ngl > 0 else "__cpu")
-    a.out_dir = RESULTS / tag
+    a.out_dir = (RESULTS / "test_20" if a.limit else RESULTS) / tag  # --limit runs never mix with full runs
     a.out_dir.mkdir(parents=True, exist_ok=True)
     ids = sorted(inputs)[: a.limit] if a.limit else sorted(inputs)
 
@@ -245,11 +263,12 @@ def cmd_run(a):
     with Server(a) as srv:
         for i, cid in enumerate(ids, 1):
             inp = {k: v for k, v in inputs[cid].items() if k not in ("id", "_set") and k not in a.drop}
-            user = edr_log_line(inp) if a.edr else json.dumps(inp, ensure_ascii=False)
+            change = edr_log_line(inp) if a.edr else json.dumps(inp, ensure_ascii=False)
+            user = user_tmpl.replace("{change}", change)
             parsed, tries, toks, secs = ask(srv, system, user, a, extra)
             tm = tries[-1]["timings"]
             preds.append({"id": cid, "set": inputs[cid]["_set"],
-                          "verdict": parsed["verdict"] if parsed else "판단불가",
+                          "verdict": parsed["verdict"] if parsed else "unsure",
                           "reason": (parsed or {}).get("reason", ""), "json_ok": parsed is not None,
                           "attempts": len(tries), "latency_s": round(secs, 3), "gen_tokens": toks,
                           "gen_tps": tm.get("predicted_per_second"), "prompt_tps": tm.get("prompt_per_second"),
@@ -264,7 +283,7 @@ def cmd_run(a):
         "model": model.name, "data": data_dir.name, "settings": ms, "max_tokens": a.max_tokens, "dropped": a.drop, "ngl": a.ngl, "ctx": a.ctx,
         "peak_rss_gb": round(srv.peak_rss / 1e9, 2), "llama_buffers_mb": srv.buffers_mb,
         "load_s": round(srv.load_s, 1),
-        "prompt_sha256": hashlib.sha256(system.encode()).hexdigest()[:12],
+        "prompt_sha256": hashlib.sha256((system + user_tmpl).encode()).hexdigest()[:12],
         "server_cmd": " ".join(srv.cmd), "finished": datetime.now().isoformat(timespec="seconds"),
         "partial": bool(a.limit),
     })
@@ -275,7 +294,7 @@ def cmd_run(a):
 
 
 def mem_gb(m):
-    buf = sum(m["llama_buffers_mb"].values()) / 1024 if m.get("llama_buffers_mb") else 0
+    buf = sum(m["llama_buffers_mb"].values()) * 1048576 / 1e9 if m.get("llama_buffers_mb") else 0
     return max(m["peak_rss_gb"], round(buf, 2))  # Metal buffers may not show in RSS on macOS
 
 
@@ -323,7 +342,7 @@ def main():
     r.add_argument("--ngl", type=int, default=99, help="layers on GPU; 0 = CPU only")
     r.add_argument("--ctx", type=int, default=4096)
     r.add_argument("--max-tokens", type=int, default=None, help="default: models.json, else 512")
-    r.add_argument("--limit", type=int, help="only the first N cases (smoke test; excluded from report)")
+    r.add_argument("--limit", type=int, help="only the first N cases (quick test; saved in results/test_20, excluded from report)")
     r.add_argument("--llama-cpp", default="~/llama.cpp")
     sub.add_parser("report")
     a = ap.parse_args()

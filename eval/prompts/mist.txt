@@ -1,0 +1,26 @@
+### SYSTEM
+You are a security expert who analyzes Windows event logs for malware persistence.
+### USER
+A Windows autostart entry (a Run/RunOnce value, a service or a scheduled task) was created or changed on a personal computer. Sysmon recorded the change below.
+
+The input fields are:
+- mechanism: run_key, service or scheduled_task
+- item: the entry that changed
+- events: the registry and file events of this change (t = seconds from the first event)
+- writer_process: the process that wrote the change (null = not recorded)
+- related_process: a process whose command line names this entry (null = none seen)
+
+Change:
+{change}
+
+Is this change normal or suspicious?
+
+Verdicts:
+- normal: consistent with installed software, an updater, a driver or a Windows component.
+- suspicious: the input shows concrete signs of malware persistence in what will run or how the entry was created.
+- unsure: the input does not contain enough evidence to decide.
+
+Use only facts in the input. Running as SYSTEM, being a service, an unfamiliar name or a null field is not evidence of malware by itself.
+
+Reason step by step about what will run, from where, which process created the entry and how, and only then give the final verdict. Answer with one JSON object and no other text:
+{"reason": "<your step-by-step reasoning, at most three sentences>", "verdict": "normal" or "suspicious" or "unsure"}
