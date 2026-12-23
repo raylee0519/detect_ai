@@ -1,0 +1,84 @@
+{
+  "_comment": "Candidate models. 'convert' = download official weights and quantize them ourselves with one llama.cpp build, so every model gets the same quantization method. 'gguf' = only a GGUF is published; download it as is.",
+  "quants": [
+    "Q8_0",
+    "Q4_K_M"
+  ],
+  "models": [
+    {
+      "name": "foundation-sec-1.1-8b",
+      "source": "convert",
+      "hf_repo": "fdtn-ai/Foundation-Sec-1.1-8B-Instruct",
+      "quants": [
+        "Q8_0",
+        "Q4_K_M"
+      ]
+    },
+    {
+      "name": "mist-8b",
+      "source": "convert",
+      "hf_repo": "dreamgroup/MiST-8B",
+      "search": "MiST-8B",
+      "quants": [
+        "Q8_0",
+        "Q4_K_M"
+      ],
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    {
+      "name": "edr-ai-3b",
+      "source": "gguf",
+      "hf_repo": "doryno/edr-ai-Qwen2.5-3B-Instruct",
+      "gguf_pattern": "*Q8_0*.gguf",
+      "quants": [
+        "Q8_0"
+      ],
+      "extra_urls": {
+        "system_prompt.txt": "https://raw.githubusercontent.com/DoryNo/edr-ai/e930782d7a37fe4f75ecfc374089831bf2e132a6/system_prompt.txt"
+      },
+      "system_prompt": "models/edr-ai-3b/system_prompt.txt",
+      "system_prompt_sha256": "b9ce23a9b003d7da1b4f0fafc6b04e78b9003b3e92c01b467dfa5f9104690e64",
+      "input_format": "edr_log_line",
+      "max_tokens": 768
+    },
+    {
+      "name": "qwen3.5-4b",
+      "source": "convert",
+      "hf_repo": "Qwen/Qwen3.5-4B",
+      "quants": [
+        "Q8_0",
+        "Q4_K_M"
+      ],
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    {
+      "name": "qwen3.5-2b",
+      "source": "convert",
+      "hf_repo": "Qwen/Qwen3.5-2B",
+      "quants": [
+        "Q8_0",
+        "Q4_K_M"
+      ],
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    {
+      "name": "qwen3.5-0.8b",
+      "source": "convert",
+      "hf_repo": "Qwen/Qwen3.5-0.8B",
+      "quants": [
+        "Q8_0",
+        "Q4_K_M"
+      ],
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  ],
+  "_comment_run": "Per-model run settings used by evaluate.py: chat_template_kwargs is passed to llama-server (Qwen3.x/MiST: thinking off, as their cards evaluate in non-thinking mode); edr-ai uses its author's system prompt, input line format and max_tokens."
+}
