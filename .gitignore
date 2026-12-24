@@ -6,7 +6,8 @@ I_Data.zip
 C_Data.zip
 
 # ---- Model weights (downloaded/built by eval/download_models.py) ----
-models/
+models/*
+!models/manifest.json
 *.gguf
 *.safetensors
 

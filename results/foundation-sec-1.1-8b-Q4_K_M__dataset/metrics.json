@@ -1,23 +1,23 @@
 {
   "n": {
-    "normal": 18,
-    "suspicious": 2,
-    "disguised": 0,
-    "ambiguous": 0,
-    "normal_with_cmd": 13
+    "normal": 342,
+    "suspicious": 32,
+    "disguised": 23,
+    "ambiguous": 15,
+    "normal_with_cmd": 277
   },
-  "fpr": 0.0556,
-  "recall": 0.5,
-  "recall_disguised": null,
-  "unsure_on_normal": 0.0556,
-  "unsure_on_suspicious": 0.0,
-  "unsure_on_ambiguous": null,
+  "fpr": 0.0117,
+  "recall": 0.25,
+  "recall_disguised": 0.1304,
+  "unsure_on_normal": 0.0175,
+  "unsure_on_suspicious": 0.1875,
+  "unsure_on_ambiguous": 0.3333,
   "json_error": 0.0,
   "json_retry": 0.0,
-  "latency_p50_s": 2.265,
-  "latency_p95_s": 3.139,
-  "gen_tokens_per_s": 53.9,
-  "fpr_normal_with_cmd": 0.0769,
+  "latency_p50_s": 2.443,
+  "latency_p95_s": 3.473,
+  "gen_tokens_per_s": 50.4,
+  "fpr_normal_with_cmd": 0.0144,
   "model": "foundation-sec-1.1-8b-Q4_K_M.gguf",
   "data": "dataset",
   "settings": {
@@ -34,7 +34,7 @@
   "dropped": [],
   "ngl": 99,
   "ctx": 4096,
-  "peak_rss_gb": 5.06,
+  "peak_rss_gb": 4.84,
   "llama_buffers_mb": {
     "model": 4274.3,
     "output": 0.5,
@@ -43,7 +43,7 @@
   },
   "load_s": 1.5,
   "prompt_sha256": "884734beb775",
-  "server_cmd": "/Users/jeongwoo/llama.cpp/build/bin/llama-server -m models/foundation-sec-1.1-8b-Q4_K_M.gguf --port 57082 -c 4096 -ngl 99 --jinja -np 1 --seed 0 --cache-ram 0 --ctx-checkpoints 0 -lv 4",
-  "finished": "2026-12-23T11:38:44",
-  "partial": true
+  "server_cmd": "/Users/jeongwoo/llama.cpp/build/bin/llama-server -m models/foundation-sec-1.1-8b-Q4_K_M.gguf --port 60647 -c 4096 -ngl 99 --jinja -np 1 --seed 0 --cache-ram 0 --ctx-checkpoints 0 -lv 4",
+  "finished": "2026-12-23T23:43:40",
+  "partial": false
 }

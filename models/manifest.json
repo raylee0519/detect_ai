@@ -1,0 +1,112 @@
+{
+  "qwen3.5-0.8b-Q8_0.gguf": {
+    "model": "qwen3.5-0.8b",
+    "quant": "Q8_0",
+    "hf_repo": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "method": "convert_hf_to_gguf bf16 + llama-quantize Q8_0, llama.cpp 24cb04996",
+    "bytes": 833595584,
+    "sha256": "8c4f4851ec21b470b3b2720cb67fa6efdc1685df861434c70a5b194f1398c11f",
+    "built": "2026-12-23"
+  },
+  "qwen3.5-0.8b-Q4_K_M.gguf": {
+    "model": "qwen3.5-0.8b",
+    "quant": "Q4_K_M",
+    "hf_repo": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "method": "convert_hf_to_gguf bf16 + llama-quantize Q4_K_M, llama.cpp 24cb04996",
+    "bytes": 547313856,
+    "sha256": "275de1e026807be830b4198b450d72d89e139c9ddc4055c53eac0c1984976f2a",
+    "built": "2026-12-23"
+  },
+  "foundation-sec-1.1-8b-Q8_0.gguf": {
+    "model": "foundation-sec-1.1-8b",
+    "quant": "Q8_0",
+    "hf_repo": "fdtn-ai/Foundation-Sec-1.1-8B-Instruct",
+    "revision": "243b27655e01c87cc04fdb88632be7cd9e55ac1f",
+    "method": "convert_hf_to_gguf bf16 + llama-quantize Q8_0, llama.cpp 24cb04996",
+    "bytes": 8540846432,
+    "sha256": "ecbdf2d3b7f0020f04bb270c9b2e30297d669f84a93cef2631c9335dbe863a56",
+    "built": "2026-12-23"
+  },
+  "foundation-sec-1.1-8b-Q4_K_M.gguf": {
+    "model": "foundation-sec-1.1-8b",
+    "quant": "Q4_K_M",
+    "hf_repo": "fdtn-ai/Foundation-Sec-1.1-8B-Instruct",
+    "revision": "243b27655e01c87cc04fdb88632be7cd9e55ac1f",
+    "method": "convert_hf_to_gguf bf16 + llama-quantize Q4_K_M, llama.cpp 24cb04996",
+    "bytes": 4920785504,
+    "sha256": "94f0fc97f0882fc366accbc9eb0fc93b475af8a175414165e1de064cff62f96a",
+    "built": "2026-12-23"
+  },
+  "mist-8b-Q8_0.gguf": {
+    "model": "mist-8b",
+    "quant": "Q8_0",
+    "hf_repo": "dreamgroup/MiST-8B",
+    "revision": "9ba377df00b9e830849fce8ebbe568a9a84774f2",
+    "method": "convert_hf_to_gguf bf16 + llama-quantize Q8_0, llama.cpp 24cb04996",
+    "bytes": 8709525760,
+    "sha256": "36663bb9f5dfb0285147c3fbfc631616a7d9d6134a005f882871368a025d6e7b",
+    "built": "2026-12-23"
+  },
+  "mist-8b-Q4_K_M.gguf": {
+    "model": "mist-8b",
+    "quant": "Q4_K_M",
+    "hf_repo": "dreamgroup/MiST-8B",
+    "revision": "9ba377df00b9e830849fce8ebbe568a9a84774f2",
+    "method": "convert_hf_to_gguf bf16 + llama-quantize Q4_K_M, llama.cpp 24cb04996",
+    "bytes": 5027791104,
+    "sha256": "5976fd381981ac53bf140e0fb282a65b2547cc15b58b08fdf15423e3a256fd16",
+    "built": "2026-12-23"
+  },
+  "edr-ai-3b-Q8_0.gguf": {
+    "model": "edr-ai-3b",
+    "quant": "Q8_0",
+    "hf_repo": "doryno/edr-ai-Qwen2.5-3B-Instruct",
+    "revision": "6554294ff7d89c33f763dfd16162443f7959da0b",
+    "method": "published GGUF edr-v9-fixed-Qwen2.5-3B-Instruct.Q8_0.gguf",
+    "bytes": 3285475936,
+    "sha256": "5aa0c63e2b7b631f88a9bba0edd04632ec01b3ca3c431a5bf8e9bbb16159864a",
+    "built": "2026-12-23"
+  },
+  "qwen3.5-4b-Q8_0.gguf": {
+    "model": "qwen3.5-4b",
+    "quant": "Q8_0",
+    "hf_repo": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "method": "convert_hf_to_gguf bf16 + llama-quantize Q8_0, llama.cpp 24cb04996",
+    "bytes": 4610584768,
+    "sha256": "da47418e11917746a54350fce74682bf22b261bd52610b30503cd98a3e3dbe3f",
+    "built": "2026-12-23"
+  },
+  "qwen3.5-4b-Q4_K_M.gguf": {
+    "model": "qwen3.5-4b",
+    "quant": "Q4_K_M",
+    "hf_repo": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "method": "convert_hf_to_gguf bf16 + llama-quantize Q4_K_M, llama.cpp 24cb04996",
+    "bytes": 2815891648,
+    "sha256": "46c276bb4b9d1889ce273f3b9330aac1c1a07dcf1eb2e4ffc7ce1dfe2fdc5cc4",
+    "built": "2026-12-23"
+  },
+  "qwen3.5-2b-Q8_0.gguf": {
+    "model": "qwen3.5-2b",
+    "quant": "Q8_0",
+    "hf_repo": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "method": "convert_hf_to_gguf bf16 + llama-quantize Q8_0, llama.cpp 24cb04996",
+    "bytes": 2076678336,
+    "sha256": "e62772abd84b4de9c9bd8b0f7bf330d52b42f2ac8bd9522f7330428c695da12a",
+    "built": "2026-12-23"
+  },
+  "qwen3.5-2b-Q4_K_M.gguf": {
+    "model": "qwen3.5-2b",
+    "quant": "Q4_K_M",
+    "hf_repo": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "method": "convert_hf_to_gguf bf16 + llama-quantize Q4_K_M, llama.cpp 24cb04996",
+    "bytes": 1322981568,
+    "sha256": "36f053b400a4ccbb0616b86a5c90ffd4e67fbff1fe47ff719dcb14e17ec69bd9",
+    "built": "2026-12-23"
+  }
+}

@@ -1,23 +1,23 @@
 {
   "n": {
-    "normal": 18,
-    "suspicious": 2,
-    "disguised": 0,
-    "ambiguous": 0,
-    "normal_with_cmd": 13
+    "normal": 342,
+    "suspicious": 32,
+    "disguised": 23,
+    "ambiguous": 15,
+    "normal_with_cmd": 277
   },
-  "fpr": 0.4444,
-  "recall": 1.0,
-  "recall_disguised": null,
+  "fpr": 0.4883,
+  "recall": 0.9062,
+  "recall_disguised": 0.6957,
   "unsure_on_normal": 0.0,
   "unsure_on_suspicious": 0.0,
-  "unsure_on_ambiguous": null,
-  "json_error": 0.0,
-  "json_retry": 0.0,
-  "latency_p50_s": 2.476,
-  "latency_p95_s": 2.936,
-  "gen_tokens_per_s": 72.0,
-  "fpr_normal_with_cmd": 0.2308,
+  "unsure_on_ambiguous": 0.0,
+  "json_error": 0.0024,
+  "json_retry": 0.0024,
+  "latency_p50_s": 2.572,
+  "latency_p95_s": 3.12,
+  "gen_tokens_per_s": 72.9,
+  "fpr_normal_with_cmd": 0.4693,
   "model": "edr-ai-3b-Q8_0.gguf",
   "data": "dataset",
   "settings": {
@@ -40,7 +40,7 @@
   "dropped": [],
   "ngl": 99,
   "ctx": 4096,
-  "peak_rss_gb": 3.61,
+  "peak_rss_gb": 3.58,
   "llama_buffers_mb": {
     "model": 3442.9,
     "output": 0.6,
@@ -49,7 +49,7 @@
   },
   "load_s": 1.0,
   "prompt_sha256": "a7ebc7417d82",
-  "server_cmd": "/Users/jeongwoo/llama.cpp/build/bin/llama-server -m models/edr-ai-3b-Q8_0.gguf --port 57111 -c 4096 -ngl 99 --jinja -np 1 --seed 0 --cache-ram 0 --ctx-checkpoints 0 -lv 4",
-  "finished": "2026-12-23T11:39:35",
-  "partial": true
+  "server_cmd": "/Users/jeongwoo/llama.cpp/build/bin/llama-server -m models/edr-ai-3b-Q8_0.gguf --port 59345 -c 4096 -ngl 99 --jinja -np 1 --seed 0 --cache-ram 0 --ctx-checkpoints 0 -lv 4",
+  "finished": "2026-12-23T22:59:04",
+  "partial": false
 }

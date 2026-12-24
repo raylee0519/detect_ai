@@ -1,0 +1,53 @@
+{
+  "n": {
+    "normal": 400,
+    "suspicious": 115,
+    "disguised": 67,
+    "ambiguous": 28,
+    "normal_with_cmd": 203
+  },
+  "fpr": 0.23,
+  "recall": 0.6174,
+  "recall_disguised": 0.6119,
+  "unsure_on_normal": 0.03,
+  "unsure_on_suspicious": 0.0957,
+  "unsure_on_ambiguous": 0.1071,
+  "json_error": 0.0082,
+  "json_retry": 0.0082,
+  "latency_p50_s": 2.658,
+  "latency_p95_s": 3.88,
+  "gen_tokens_per_s": 49.8,
+  "fpr_normal_with_cmd": 0.2709,
+  "model": "mist-8b-Q4_K_M.gguf",
+  "data": "testset_cylab",
+  "settings": {
+    "name": "mist-8b",
+    "source": "convert",
+    "hf_repo": "dreamgroup/MiST-8B",
+    "search": "MiST-8B",
+    "quants": [
+      "Q8_0",
+      "Q4_K_M"
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "prompt": "eval/prompts/mist.txt"
+  },
+  "max_tokens": 512,
+  "dropped": [],
+  "ngl": 99,
+  "ctx": 4096,
+  "peak_rss_gb": 5.82,
+  "llama_buffers_mb": {
+    "model": 4302.3,
+    "output": 0.6,
+    "KV": 576.0,
+    "compute": 112.0
+  },
+  "load_s": 1.0,
+  "prompt_sha256": "f4f50fa76201",
+  "server_cmd": "/Users/jeongwoo/llama.cpp/build/bin/llama-server -m models/mist-8b-Q4_K_M.gguf --port 63469 -c 4096 -ngl 99 --jinja -np 1 --seed 0 --cache-ram 0 --ctx-checkpoints 0 -lv 4",
+  "finished": "2026-12-24T01:49:08",
+  "partial": false
+}

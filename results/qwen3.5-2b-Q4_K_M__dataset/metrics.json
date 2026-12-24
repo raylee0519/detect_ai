@@ -1,0 +1,53 @@
+{
+  "n": {
+    "normal": 342,
+    "suspicious": 32,
+    "disguised": 23,
+    "ambiguous": 15,
+    "normal_with_cmd": 277
+  },
+  "fpr": 0.4211,
+  "recall": 0.7812,
+  "recall_disguised": 0.4783,
+  "unsure_on_normal": 0.0088,
+  "unsure_on_suspicious": 0.0,
+  "unsure_on_ambiguous": 0.0,
+  "json_error": 0.0,
+  "json_retry": 0.0049,
+  "latency_p50_s": 1.012,
+  "latency_p95_s": 1.463,
+  "gen_tokens_per_s": 156.5,
+  "fpr_normal_with_cmd": 0.4296,
+  "model": "qwen3.5-2b-Q4_K_M.gguf",
+  "data": "dataset",
+  "settings": {
+    "name": "qwen3.5-2b",
+    "source": "convert",
+    "hf_repo": "Qwen/Qwen3.5-2B",
+    "quants": [
+      "Q8_0",
+      "Q4_K_M"
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "prompt": "eval/prompts/qwen3.5.txt"
+  },
+  "max_tokens": 512,
+  "dropped": [],
+  "ngl": 99,
+  "ctx": 4096,
+  "peak_rss_gb": 1.57,
+  "llama_buffers_mb": {
+    "model": 1613.1,
+    "output": 0.9,
+    "KV": 48.0,
+    "RS": 19.3,
+    "compute": 81.2
+  },
+  "load_s": 1.0,
+  "prompt_sha256": "6a160692da19",
+  "server_cmd": "/Users/jeongwoo/llama.cpp/build/bin/llama-server -m models/qwen3.5-2b-Q4_K_M.gguf --port 51140 -c 4096 -ngl 99 --jinja -np 1 --seed 0 --cache-ram 0 --ctx-checkpoints 0 -lv 4",
+  "finished": "2026-12-24T03:16:45",
+  "partial": false
+}

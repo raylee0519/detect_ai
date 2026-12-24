@@ -1,23 +1,23 @@
 {
   "n": {
-    "normal": 18,
-    "suspicious": 2,
-    "disguised": 0,
-    "ambiguous": 0,
-    "normal_with_cmd": 13
+    "normal": 342,
+    "suspicious": 32,
+    "disguised": 23,
+    "ambiguous": 15,
+    "normal_with_cmd": 277
   },
-  "fpr": 0.5556,
-  "recall": 0.5,
-  "recall_disguised": null,
-  "unsure_on_normal": 0.0,
-  "unsure_on_suspicious": 0.0,
-  "unsure_on_ambiguous": null,
-  "json_error": 0.0,
-  "json_retry": 0.0,
-  "latency_p50_s": 0.587,
-  "latency_p95_s": 0.721,
-  "gen_tokens_per_s": 219.6,
-  "fpr_normal_with_cmd": 0.4615,
+  "fpr": 0.4035,
+  "recall": 0.625,
+  "recall_disguised": 0.3478,
+  "unsure_on_normal": 0.0058,
+  "unsure_on_suspicious": 0.0312,
+  "unsure_on_ambiguous": 0.0667,
+  "json_error": 0.0024,
+  "json_retry": 0.0121,
+  "latency_p50_s": 0.559,
+  "latency_p95_s": 0.817,
+  "gen_tokens_per_s": 219.1,
+  "fpr_normal_with_cmd": 0.3755,
   "model": "qwen3.5-0.8b-Q8_0.gguf",
   "data": "dataset",
   "settings": {
@@ -47,7 +47,7 @@
   },
   "load_s": 0.5,
   "prompt_sha256": "6a160692da19",
-  "server_cmd": "/Users/jeongwoo/llama.cpp/build/bin/llama-server -m models/qwen3.5-0.8b-Q8_0.gguf --port 57001 -c 4096 -ngl 99 --jinja -np 1 --seed 0 --cache-ram 0 --ctx-checkpoints 0 -lv 4",
-  "finished": "2026-12-23T11:36:35",
-  "partial": true
+  "server_cmd": "/Users/jeongwoo/llama.cpp/build/bin/llama-server -m models/qwen3.5-0.8b-Q8_0.gguf --port 50068 -c 4096 -ngl 99 --jinja -np 1 --seed 0 --cache-ram 0 --ctx-checkpoints 0 -lv 4",
+  "finished": "2026-12-24T03:03:32",
+  "partial": false
 }

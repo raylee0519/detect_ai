@@ -1,0 +1,49 @@
+{
+  "n": {
+    "normal": 342,
+    "suspicious": 32,
+    "disguised": 23,
+    "ambiguous": 15,
+    "normal_with_cmd": 277
+  },
+  "fpr": 0.0029,
+  "recall": 0.2188,
+  "recall_disguised": 0.1304,
+  "unsure_on_normal": 0.0088,
+  "unsure_on_suspicious": 0.3125,
+  "unsure_on_ambiguous": 0.3333,
+  "json_error": 0.0,
+  "json_retry": 0.0,
+  "latency_p50_s": 3.12,
+  "latency_p95_s": 4.616,
+  "gen_tokens_per_s": 33.0,
+  "fpr_normal_with_cmd": 0.0036,
+  "model": "foundation-sec-1.1-8b-Q8_0.gguf",
+  "data": "dataset",
+  "settings": {
+    "name": "foundation-sec-1.1-8b",
+    "source": "convert",
+    "hf_repo": "fdtn-ai/Foundation-Sec-1.1-8B-Instruct",
+    "quants": [
+      "Q8_0",
+      "Q4_K_M"
+    ],
+    "prompt": "eval/prompts/foundation-sec.txt"
+  },
+  "max_tokens": 512,
+  "dropped": [],
+  "ngl": 99,
+  "ctx": 4096,
+  "peak_rss_gb": 7.37,
+  "llama_buffers_mb": {
+    "model": 7605.4,
+    "output": 0.5,
+    "KV": 512.0,
+    "compute": 120.0
+  },
+  "load_s": 2.5,
+  "prompt_sha256": "884734beb775",
+  "server_cmd": "/Users/jeongwoo/llama.cpp/build/bin/llama-server -m models/foundation-sec-1.1-8b-Q8_0.gguf --port 61807 -c 4096 -ngl 99 --jinja -np 1 --seed 0 --cache-ram 0 --ctx-checkpoints 0 -lv 4",
+  "finished": "2026-12-24T00:30:57",
+  "partial": false
+}
